@@ -86,16 +86,37 @@ void WebApiModbusClass::onModbusAdminPost(AsyncWebServerRequest* request)
         return;
     }
 
-    auto guard = Configuration.getWriteGuard();
-    auto& config = guard.getConfig();
-
     if (root["modbus_tcp_enabled"].as<bool>()) {
-        config.Modbus.Clients = root["modbus_clients"].as<uint32_t>();
-        config.Modbus.IDDTUPro = root["modbus_id_dtupro"].as<uint32_t>();
-        config.Modbus.IDTotal = root["modbus_id_total"].as<uint32_t>();
-        config.Modbus.IDMeter = root["modbus_id_meter"].as<uint32_t>();
+        const uint32_t clients = root["modbus_clients"].as<uint32_t>();
+        const uint32_t idPro = root["modbus_id_dtupro"].as<uint32_t>();
+        const uint32_t idTotal = root["modbus_id_total"].as<uint32_t>();
+        const uint32_t idMeter = root["modbus_id_meter"].as<uint32_t>();
+
+        // Modbus unit IDs 1..247 are valid and must be unique, otherwise the
+        // workers would overwrite each other. A client count of 0 is invalid.
+        auto validId = [](uint32_t id) { return id >= 1 && id <= 247; };
+        if (clients < 1 || clients > 8
+            || !validId(idPro) || !validId(idTotal) || !validId(idMeter)
+            || idPro == idTotal || idPro == idMeter || idTotal == idMeter) {
+            retMsg["message"] = "Values are out of range or IDs are not unique!";
+            retMsg["code"] = WebApiError::GenericValueMissing;
+            WebApi.sendJsonResponse(request, response, __FUNCTION__, __LINE__);
+            return;
+        }
     }
-    config.Modbus.TCPEnabled = root["modbus_tcp_enabled"].as<bool>();
+
+    {
+        auto guard = Configuration.getWriteGuard();
+        auto& config = guard.getConfig();
+
+        if (root["modbus_tcp_enabled"].as<bool>()) {
+            config.Modbus.Clients = root["modbus_clients"].as<uint32_t>();
+            config.Modbus.IDDTUPro = root["modbus_id_dtupro"].as<uint32_t>();
+            config.Modbus.IDTotal = root["modbus_id_total"].as<uint32_t>();
+            config.Modbus.IDMeter = root["modbus_id_meter"].as<uint32_t>();
+        }
+        config.Modbus.TCPEnabled = root["modbus_tcp_enabled"].as<bool>();
+    }
 
     WebApi.writeConfig(retMsg);
 

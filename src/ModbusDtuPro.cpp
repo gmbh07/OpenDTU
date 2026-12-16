@@ -48,10 +48,10 @@ ModbusMessage DTUPro(ModbusMessage request) {
 
     uint8_t num_inverters = Hoymiles.getNumInverters();
 
-    // read address from request
-    request.get(2, addr);
-    // read # of words from request
-    request.get(4, words);
+    // read and validate address and # of words from request
+    if (!ModbusDTUParseReadRequest(request, addr, words)) {
+        return ModbusDTUIllegalDataValue(request);
+    }
 
     uint16_t response_size = words * 2 + 6;
     ModbusDTUMessage response(response_size);     // The Modbus message we are going to give back

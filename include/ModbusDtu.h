@@ -31,7 +31,7 @@ private:
         // uint64 converted to hex string
         char u64_hex_str[sizeof(uint64_t) * 8 + 1];
         // ip address converted to String
-        char ip_str[12];
+        char ip_str[16];
     } conv;
 
 public:
@@ -71,6 +71,15 @@ public:
     // Convert IP address to string and add to Modbus register
     uint16_t addIPAddressAsString(const IPAddress val, const size_t reg_offset);
 };
+
+// Parse and validate a FC03 (read holding registers) request.
+// Returns false if the request is malformed or asks for more than 125 registers
+// (limit of the Modbus specification). This protects against oversized
+// allocations on the ESP32 caused by broken or hostile clients.
+bool ModbusDTUParseReadRequest(const ModbusMessage& request, uint16_t& addr, uint16_t& words);
+
+// Build an "illegal data value" error response for the given request
+ModbusMessage ModbusDTUIllegalDataValue(const ModbusMessage& request);
 
 ModbusMessage DTUPro(ModbusMessage request);
 ModbusMessage OpenDTUTotal(ModbusMessage request);

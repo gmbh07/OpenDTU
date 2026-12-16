@@ -65,9 +65,13 @@ void ModbusSettingsClass::startTCP()
 
     if (!ModbusTCPServer.isRunning()) {
         // Define server(s)
-        ModbusTCPServer.registerWorker(config.Modbus.IDDTUPro, READ_HOLD_REGISTER, &DTUPro);
-        ModbusTCPServer.registerWorker(config.Modbus.IDTotal, READ_HOLD_REGISTER, &OpenDTUTotal);
-        ModbusTCPServer.registerWorker(config.Modbus.IDMeter, READ_HOLD_REGISTER, &OpenDTUMeter);
+        _registeredIds[0] = config.Modbus.IDDTUPro;
+        _registeredIds[1] = config.Modbus.IDTotal;
+        _registeredIds[2] = config.Modbus.IDMeter;
+        ModbusTCPServer.registerWorker(_registeredIds[0], READ_HOLD_REGISTER, &DTUPro);
+        ModbusTCPServer.registerWorker(_registeredIds[1], READ_HOLD_REGISTER, &OpenDTUTotal);
+        ModbusTCPServer.registerWorker(_registeredIds[2], READ_HOLD_REGISTER, &OpenDTUMeter);
+        _workersRegistered = true;
 
         // Start
         ModbusTCPServer.start(Configuration.get().Modbus.Port, config.Modbus.Clients, 20000);
@@ -77,15 +81,18 @@ void ModbusSettingsClass::startTCP()
 // Stop servers(s)
 void ModbusSettingsClass::stopTCP()
 {
-    const CONFIG_T& config = Configuration.get();
-
     if (ModbusTCPServer.isRunning()) {
         ModbusTCPServer.stop();
     }
 
-    ModbusTCPServer.unregisterWorker(config.Modbus.IDDTUPro);
-    ModbusTCPServer.unregisterWorker(config.Modbus.IDTotal);
-    ModbusTCPServer.unregisterWorker(config.Modbus.IDMeter);
+    // Unregister with the IDs used at registration time, not the (possibly
+    // changed) IDs of the current configuration
+    if (_workersRegistered) {
+        for (uint8_t id : _registeredIds) {
+            ModbusTCPServer.unregisterWorker(id);
+        }
+        _workersRegistered = false;
+    }
 }
 
 void ModbusSettingsClass::performConfig()

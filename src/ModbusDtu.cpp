@@ -108,15 +108,30 @@ uint16_t ModbusDTUMessage::addUInt64AsHexString(const uint64_t val, const size_t
 }
 
 uint16_t ModbusDTUMessage::addIPAddressAsString(const IPAddress val, const size_t reg_offset) {
-    // Check if value is already converted to hex string
-    if (val != value.val_ip) {
-        String str(val.toString());
-        std::memcpy(&conv.ip_str, str.c_str(), std::min(sizeof(conv.ip_str), str.length()));
-        // mark conversion
-        value.val_ip = val;
-    }
+    // Always convert: the shared value cache is overwritten by the other add*()
+    // helpers, so it can not be used to detect an already converted address.
+    // ip_str holds up to 15 characters plus terminator and is zero padded.
+    String str(val.toString());
+    std::memset(&conv.ip_str[0], 0, sizeof(conv.ip_str));
+    std::memcpy(&conv.ip_str[0], str.c_str(), std::min(sizeof(conv.ip_str) - 1, static_cast<size_t>(str.length())));
 
     return addString(&conv.ip_str[0], sizeof(conv.ip_str), reg_offset);
+}
+
+bool ModbusDTUParseReadRequest(const ModbusMessage& request, uint16_t& addr, uint16_t& words) {
+    // FC03 request layout: server id, function code, start address (2), register count (2)
+    if (request.size() != 6) {
+        return false;
+    }
+    request.get(2, addr);
+    request.get(4, words);
+    return (words >= 1) && (words <= 125);
+}
+
+ModbusMessage ModbusDTUIllegalDataValue(const ModbusMessage& request) {
+    ModbusMessage response;
+    response.setError(request.getServerID(), request.getFunctionCode(), ILLEGAL_DATA_VALUE);
+    return response;
 }
 
 // Create server(s)
