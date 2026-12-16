@@ -14,6 +14,10 @@ If you are upgrading from a version before 15.03.2023 you have to upgrade the pa
 This project was started from [this](https://www.mikrocontroller.net/topic/525778) discussion (Mikrocontroller.net).
 It was the goal to replace the original Hoymiles DTU (Telemetry Gateway) with their cloud access. With a lot of reverse engineering the Hoymiles protocol was decrypted and analyzed.
 
+## Modbus TCP (this fork)
+
+This branch adds a Modbus TCP server, based on upstream PR #1893 and rebased onto current `master`. See [docs/Modbus.md](docs/Modbus.md) for the register maps, the list of changes and known limitations.
+
 ## Documentation
 
 The documentation can be found [here](https://opendtu.solar/).
