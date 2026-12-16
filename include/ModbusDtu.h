@@ -76,10 +76,10 @@ public:
 // Returns false if the request is malformed or asks for more than 125 registers
 // (limit of the Modbus specification). This protects against oversized
 // allocations on the ESP32 caused by broken or hostile clients.
-bool ModbusDTUParseReadRequest(const ModbusMessage& request, uint16_t& addr, uint16_t& words);
+bool ModbusDTUParseReadRequest(ModbusMessage& request, uint16_t& addr, uint16_t& words);
 
 // Build an "illegal data value" error response for the given request
-ModbusMessage ModbusDTUIllegalDataValue(const ModbusMessage& request);
+ModbusMessage ModbusDTUIllegalDataValue(ModbusMessage& request);
 
 ModbusMessage DTUPro(ModbusMessage request);
 ModbusMessage OpenDTUTotal(ModbusMessage request);

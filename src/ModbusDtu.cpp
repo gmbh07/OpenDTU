@@ -118,7 +118,7 @@ uint16_t ModbusDTUMessage::addIPAddressAsString(const IPAddress val, const size_
     return addString(&conv.ip_str[0], sizeof(conv.ip_str), reg_offset);
 }
 
-bool ModbusDTUParseReadRequest(const ModbusMessage& request, uint16_t& addr, uint16_t& words) {
+bool ModbusDTUParseReadRequest(ModbusMessage& request, uint16_t& addr, uint16_t& words) {
     // FC03 request layout: server id, function code, start address (2), register count (2)
     if (request.size() != 6) {
         return false;
@@ -128,7 +128,7 @@ bool ModbusDTUParseReadRequest(const ModbusMessage& request, uint16_t& addr, uin
     return (words >= 1) && (words <= 125);
 }
 
-ModbusMessage ModbusDTUIllegalDataValue(const ModbusMessage& request) {
+ModbusMessage ModbusDTUIllegalDataValue(ModbusMessage& request) {
     ModbusMessage response;
     response.setError(request.getServerID(), request.getFunctionCode(), ILLEGAL_DATA_VALUE);
     return response;
