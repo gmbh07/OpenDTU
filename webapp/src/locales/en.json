@@ -208,10 +208,7 @@
         "GridprofileSupportLong": "Please see <a href=\"https://github.com/tbnobody/OpenDTU/wiki/Grid-Profile-Parser\" target=\"_blank\">here</a> for further information."
     },
     "systeminfo": {
-        "SystemInfo": "System Info",
-        "VersionError": "Error fetching version information",
-        "VersionNew": "New version available! Show changes!",
-        "VersionOk": "Up to date!"
+        "SystemInfo": "System Info"
     },
     "firmwareinfo": {
         "FirmwareInformation": "Firmware Information",
@@ -223,9 +220,6 @@
         "CompileDateTime": "Compile Date/Time (UTC)",
         "PioEnv": "PIO Environment",
         "FirmwareVersionHint": "Click here to show information about your current version",
-        "FirmwareUpdate": "Firmware Update",
-        "FirmwareUpdateHint": "Click here to view the changes between your version and the latest version",
-        "FrmwareUpdateAllow": "By activating the update check, a request is sent to GitHub.com each time the page is called up to retrieve the currently available version. If you do not agree with this, leave this function deactivated.",
         "ResetReason0": "Reset Reason CPU 0",
         "ResetReason1": "Reset Reason CPU 1",
         "ConfigSaveCount": "Config save count",
@@ -657,6 +651,9 @@
     },
     "about": {
         "AboutOpendtu": "About OpenDTU",
+        "ForkTitle": "Fork by GmbH07",
+        "ForkBody": "This firmware is a fork of OpenDTU maintained by <a href=\"https://github.com/gmbh07\" target=\"_blank\">GmbH07</a>. It adds a Modbus TCP server and is not an official OpenDTU release. Source code, changes and documentation: <a href=\"https://github.com/gmbh07/OpenDTU\" target=\"_blank\">https://github.com/gmbh07/OpenDTU</a>. The automatic check for new firmware versions has been removed.",
+        "ForkFooter": "OpenDTU fork by <a href=\"https://github.com/gmbh07/OpenDTU\" target=\"_blank\">GmbH07</a> (with Modbus TCP), based on <a href=\"https://github.com/tbnobody/OpenDTU\" target=\"_blank\">tbnobody/OpenDTU</a>",
         "Documentation": "Documentation",
         "DocumentationBody": "The firmware and hardware documentation can be found here: <a href=\"https://www.opendtu.solar\" target=\"_blank\">https://www.opendtu.solar</a>",
         "ProjectOrigin": "Project Origin",

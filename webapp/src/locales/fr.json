@@ -208,10 +208,7 @@
         "GridprofileSupportLong": "Please see <a href=\"https://github.com/tbnobody/OpenDTU/wiki/Grid-Profile-Parser\" target=\"_blank\">here</a> for further information."
     },
     "systeminfo": {
-        "SystemInfo": "Informations sur le système",
-        "VersionError": "Erreur de récupération des informations de version",
-        "VersionNew": "Nouvelle version disponible ! Montrer les changements !",
-        "VersionOk": "À jour !"
+        "SystemInfo": "Informations sur le système"
     },
     "firmwareinfo": {
         "FirmwareInformation": "Informations sur le firmware",
@@ -223,9 +220,6 @@
         "CompileDateTime": "Compile Date/Time (UTC)",
         "PioEnv": "PIO Environment",
         "FirmwareVersionHint": "Cliquez ici pour afficher des informations sur votre version actuelle",
-        "FirmwareUpdate": "Mise à jour du firmware",
-        "FirmwareUpdateHint": "Cliquez ici pour voir les changements entre votre version et la dernière version",
-        "FrmwareUpdateAllow": "En activant le contrôle de mise à jour, une demande est envoyée à GitHub.com à chaque fois que la page est consultée afin de récupérer la dernière version disponible. Si tu n'es pas d'accord, laisse cette fonction désactivée.",
         "ResetReason0": "Raison de la réinitialisation CPU 0",
         "ResetReason1": "Raison de la réinitialisation CPU 1",
         "ConfigSaveCount": "Nombre d'enregistrements de la configuration",
@@ -657,6 +651,9 @@
     },
     "about": {
         "AboutOpendtu": "À propos d'OpenDTU",
+        "ForkTitle": "Fork de GmbH07",
+        "ForkBody": "Ce firmware est un fork d'OpenDTU maintenu par <a href=\"https://github.com/gmbh07\" target=\"_blank\">GmbH07</a>. Il ajoute un serveur Modbus TCP et n'est pas une version officielle d'OpenDTU. Code source, modifications et documentation : <a href=\"https://github.com/gmbh07/OpenDTU\" target=\"_blank\">https://github.com/gmbh07/OpenDTU</a>. La vérification automatique des nouvelles versions du firmware a été supprimée.",
+        "ForkFooter": "Fork d'OpenDTU par <a href=\"https://github.com/gmbh07/OpenDTU\" target=\"_blank\">GmbH07</a> (avec Modbus TCP), basé sur <a href=\"https://github.com/tbnobody/OpenDTU\" target=\"_blank\">tbnobody/OpenDTU</a>",
         "Documentation": "Documentation",
         "DocumentationBody": "The firmware and hardware documentation can be found here: <a href=\"https://www.opendtu.solar\" target=\"_blank\">https://www.opendtu.solar</a>",
         "ProjectOrigin": "Origine du projet",

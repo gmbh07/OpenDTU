@@ -154,6 +154,18 @@ Commits on branch `feature/modbus-tcp`:
    build can be started manually from the Actions tab. The workflow ignores
    pushes that only change `docs/**` or `*.md`.
 
+5. **Web UI: remove the firmware update check, add fork notice.**
+   * The *System Info* page asked `api.github.com` (upstream `tbnobody/OpenDTU`) for
+     new commits on the firmware's branch. For a fork build this showed an error and
+     is meaningless, so the whole check was removed: the switch and status badge in
+     *System Info → Firmware Information*, the request in `SystemInfoView.vue`, the
+     `update_*` fields in `types/SystemStatus.ts` and the related texts in all
+     locale files. No request to GitHub is made by the web UI anymore. The git hash
+     link in the same table now points to this fork.
+   * A footer on every page and a new entry *Fork by GmbH07* on the *About* page
+     state that this is a fork with Modbus TCP and not an official OpenDTU release.
+   * The web app was rebuilt (`webapp_dist/`), which the firmware embeds.
+
 Not changed: the register maps and the general design of the PR.
 
 ## Known limitations

@@ -28,6 +28,32 @@
                 </div>
             </div>
             <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFork">
+                    <button
+                        class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapseFork"
+                        aria-expanded="false"
+                        aria-controls="collapseFork"
+                    >
+                        <span class="badge text-bg-secondary"> <BIconInfoCircle class="fs-4" /> </span>&nbsp;{{
+                            $t('about.ForkTitle')
+                        }}
+                    </button>
+                </h2>
+                <div
+                    id="collapseFork"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="headingFork"
+                    data-bs-parent="#accordionExample"
+                >
+                    <div class="accordion-body">
+                        <p class="fw-normal" v-html="$t('about.ForkBody')"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
                 <h2 class="accordion-header" id="headingOne">
                     <button
                         class="accordion-button collapsed"

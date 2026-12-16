@@ -28,9 +28,6 @@ export interface SystemStatus {
     resetreason_1: string;
     cfgsavecount: number;
     uptime: number;
-    update_text: string;
-    update_url: string;
-    update_status: string;
     // MemoryInfo
     heap_total: number;
     heap_used: number;

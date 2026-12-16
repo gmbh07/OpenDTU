@@ -1,6 +1,9 @@
 <template>
     <NavBar />
     <router-view />
+    <footer class="text-center text-body-secondary small mt-4">
+        <span v-html="$t('about.ForkFooter')"></span>
+    </footer>
 </template>
 
 <script lang="ts">

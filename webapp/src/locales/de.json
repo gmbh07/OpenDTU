@@ -208,10 +208,7 @@
         "GridprofileSupportLong": "Weitere Informationen sind <a href=\"https://github.com/tbnobody/OpenDTU/wiki/Grid-Profile-Parser\" target=\"_blank\">hier</a> zu finden."
     },
     "systeminfo": {
-        "SystemInfo": "Systeminformationen",
-        "VersionError": "Fehler beim Abrufen von Versionsinformationen",
-        "VersionNew": "Neue Version verfügbar! Zeige Änderungen!",
-        "VersionOk": "Aktuell!"
+        "SystemInfo": "Systeminformationen"
     },
     "firmwareinfo": {
         "FirmwareInformation": "Firmwareinformationen",
@@ -223,9 +220,6 @@
         "CompileDateTime": "Kompilierung Datum/Zeit (UTC)",
         "PioEnv": "PIO Umgebung",
         "FirmwareVersionHint": "Klicke hier, um Informationen über die installierte Version anzuzeigen",
-        "FirmwareUpdate": "Firmware-Aktualisierung",
-        "FirmwareUpdateHint": "Klicke hier, um die Änderungen zwischen der installierten und neuesten Version anzuzeigen",
-        "FrmwareUpdateAllow": "Durch das Aktivieren der Update-Prüfung wird bei jedem Seitenaufruf eine Anfrage an GitHub.com gesendet, um die aktuelle Version abzurufen. Wenn du damit nicht einverstanden bist, lasse diese Funktion deaktiviert.",
         "ResetReason0": "Reset Grund CPU 0",
         "ResetReason1": "Reset Grund CPU 1",
         "ConfigSaveCount": "Anzahl der Konfigurationsspeicherungen",
@@ -657,6 +651,9 @@
     },
     "about": {
         "AboutOpendtu": "Über OpenDTU",
+        "ForkTitle": "Fork von GmbH07",
+        "ForkBody": "Diese Firmware ist ein Fork von OpenDTU, gepflegt von <a href=\"https://github.com/gmbh07\" target=\"_blank\">GmbH07</a>. Sie enthält zusätzlich einen Modbus-TCP-Server und ist kein offizielles OpenDTU-Release. Quellcode, Änderungen und Dokumentation: <a href=\"https://github.com/gmbh07/OpenDTU\" target=\"_blank\">https://github.com/gmbh07/OpenDTU</a>. Die automatische Prüfung auf neue Firmware-Versionen wurde entfernt.",
+        "ForkFooter": "OpenDTU-Fork von <a href=\"https://github.com/gmbh07/OpenDTU\" target=\"_blank\">GmbH07</a> (mit Modbus TCP), basierend auf <a href=\"https://github.com/tbnobody/OpenDTU\" target=\"_blank\">tbnobody/OpenDTU</a>",
         "Documentation": "Dokumentation",
         "DocumentationBody": "Die Firmware- und Hardware-Dokumentation ist hier zu finden: <a href=\"https://www.opendtu.solar\" target=\"_blank\">https://www.opendtu.solar</a>",
         "ProjectOrigin": "Projekt Ursprung",

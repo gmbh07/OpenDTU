@@ -1,6 +1,6 @@
 <template>
     <BasePage :title="$t('systeminfo.SystemInfo')" :isLoading="dataLoading" :show-reload="true" @reload="getSystemInfo">
-        <FirmwareInfo :systemStatus="systemDataList" v-model:allowVersionInfo="allowVersionInfo" />
+        <FirmwareInfo :systemStatus="systemDataList" />
         <div class="mt-5"></div>
         <HardwareInfo :systemStatus="systemDataList" />
         <div class="mt-5"></div>
@@ -57,11 +57,9 @@ export default defineComponent({
         return {
             dataLoading: true,
             systemDataList: {} as SystemStatus,
-            allowVersionInfo: false,
         };
     },
     created() {
-        this.allowVersionInfo = (localStorage.getItem('allowVersionInfo') || '0') == '1';
         this.getSystemInfo();
     },
     methods: {
@@ -72,10 +70,10 @@ export default defineComponent({
                 .then((data) => {
                     this.systemDataList = data;
                     this.dataLoading = false;
-                    this.getUpdateInfo();
+                    this.parseGitHash();
                 });
         },
-        getUpdateInfo() {
+        parseGitHash() {
             if (this.systemDataList.git_hash === undefined) {
                 return;
             }
@@ -92,46 +90,6 @@ export default defineComponent({
                     this.systemDataList.git_hash.lastIndexOf('-') + 2
                 );
                 this.systemDataList.git_is_hash = true;
-            }
-
-            if (!this.allowVersionInfo) {
-                return;
-            }
-
-            const fetchUrl =
-                'https://api.github.com/repos/tbnobody/OpenDTU/compare/' +
-                this.systemDataList.git_hash +
-                '...' +
-                this.systemDataList.git_branch;
-
-            fetch(fetchUrl)
-                .then((response) => {
-                    if (response.ok) {
-                        return response.json();
-                    }
-                    throw new Error(this.$t('systeminfo.VersionError'));
-                })
-                .then((data) => {
-                    if (data.total_commits > 0) {
-                        this.systemDataList.update_text = this.$t('systeminfo.VersionNew');
-                        this.systemDataList.update_status = 'text-bg-danger';
-                        this.systemDataList.update_url = data.html_url;
-                    } else {
-                        this.systemDataList.update_text = this.$t('systeminfo.VersionOk');
-                        this.systemDataList.update_status = 'text-bg-success';
-                    }
-                })
-                .catch((error: Error) => {
-                    this.systemDataList.update_text = error.message;
-                    this.systemDataList.update_status = 'text-bg-secondary';
-                });
-        },
-    },
-    watch: {
-        allowVersionInfo(allow: boolean) {
-            localStorage.setItem('allowVersionInfo', allow ? '1' : '0');
-            if (allow) {
-                this.getUpdateInfo();
             }
         },
     },
